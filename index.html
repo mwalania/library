@@ -2,10 +2,54 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Library</title>
 </head>
 <body>
-  
+  <h1>My Library</h1>
+  <main class="container" id="library">
+    <button class="add-book-btn btn" id="add-book">
+      Add Book
+    </button>
+    <form class="add-book-form" id="book-form" hidden>
+      <span class="close-form-icon" id="close-form">x</span>
+      <label for="book-title">Title:</label>
+      <input type="text" name="title" id="book-title">
+      <label for="author">Author:</label>
+      <input type="text" name="author" id="author">
+      <label for="pages">Pages:</label>
+      <input type="number" name="pages" id="pages">
+      <label for="author">Status:</label>
+      <input type="text" name="author" id="author">
+      <label for="author">Author:</label>
+      <input type="text" name="author" id="author">
+      <label for="author">Author:</label>
+      <input type="text" name="author" id="author">
+    </form>
+    <section class="books-container" id="book-cards">
+      <div class="book-card" id="book">
+        <p class="book-id" id="unique-id">Id: ew2376W43618rersc</p>
+        <p class="book-title" id="title">Title: The Pearl</p>
+        <p class="author-name" id="author">Author: John Steinbeck</p>
+        <p class="pages" id="pages">Pages: 124</p>
+        <p class="read-status" id="read-status">Status: Read</p>
+        <button class="remove-book-btn btn" id="delete">Delete</button>
+        <button class="change-status-btn btn" id="change-status">Change Read Status</button>
+      </div>
+      <div class="book-card" id="book">
+        <p class="book-id" id="unique-id">Id: ew2376W43618rersc</p>
+        <p class="book-title" id="title">Title: Things Fall Apart</p>
+        <p class="author-name" id="author">Author: Chinua Achebe</p>
+        <p class="pages" id="pages">Pages: 209</p>
+        <p class="read-status" id="read-status">Status: Not Read</p>
+        <button class="remove-book-btn btn" id="delete">Delete</button>
+        <button class="change-status-btn btn" id="change-status">Change Read Status</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js">
+
+  </script>
 </body>
 </html>
