@@ -2,6 +2,8 @@
 
 A simple browser-based library application built with **HTML, CSS, and Vanilla JavaScript**. The application allows users to manage a personal book collection by adding books, removing them, and tracking their reading status.
 
+![Project Screenshot](./odin-library.png)
+
 ## Features
 
 - **Add Books:** Add books by providing their title, author, number of pages, and reading status.
