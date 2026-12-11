@@ -18,7 +18,7 @@ function Book(title, author, pages, read_status){
 }
 
 Book.prototype.info = function(){
-    console.log(`${this.id} : ${this.title} by ${this.author} has ${this.pages} pages and it is ${this.read}`);
+    console.log(`${this.id} : ${this.title} by ${this.author} has ${this.pages} pages and it is ${this.read_status}`);
 }
 
 function addBookToLibrary(title, author, pages, read_status){
@@ -26,25 +26,29 @@ function addBookToLibrary(title, author, pages, read_status){
   myLibrary.push(book);
 }
 
-addBookToLibrary("Kigogo", "Pauline Kea", 189, "Read");
-addBookToLibrary("Blossoms of the Savanna", "Henry Ole Kulet", 111, "Not Read");
-addBookToLibrary("Chozi la Heri", "Asumpta K Matei", 193, "Read");
+addBookToLibrary("Kigogo", "Pauline Kea", 189, true);
+addBookToLibrary("Blossoms of the Savanna", "Henry Ole Kulet", 111, false);
+addBookToLibrary("Chozi la Heri", "Asumpta K Matei", 193, true);
 
 // console.log(myLibrary)
 function displayBooks() {
-  myLibrary.map((book) => {
+  // This prevents duplicates incase the function is called twice
+  booksContainer.innerHTML = "";
+
+  myLibrary.forEach((book) => {
     booksContainer.innerHTML += `
-    <div class="book-card" id="book">
-      <p class="book-id" id="unique-id">Id: ${book.id}</p>
-      <p class="book-title" id="title">Title: ${book.title}</p>
-      <p class="author-name" id="author">Author: ${book.author}</p>
-      <p class="pages" id="pages">Pages: ${book.pages}</p>
-      <p class="read-status" id="read-status">Status: ${book.read_status}</p>
-      <button class="remove-book-btn btn" id="delete">Delete</button>
-      <button class="change-status-btn btn" id="change-status">Change Read Status</button>
+    <div class="book-card">
+      <p class="book-id">Id: ${book.id}</p>
+      <p class="book-title">Title: ${book.title}</p>
+      <p class="author-name">Author: ${book.author}</p>
+      <p class="pages">Pages: ${book.pages}</p>
+      <p class="read-status">Status: ${book.read_status ? "Read" : "Not Read"}</p>
+      <button class="remove-book-btn btn">Delete</button>
+      <button class="change-status-btn btn">Change Read Status</button>
     </div>
     `
-  })
+  });
 }
 
+displayBooks();
 displayBooks();
