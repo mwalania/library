@@ -40,6 +40,7 @@ h1 {
 }
 
 main {
+  position: relative;
   text-align: center;
   width: 100%;
 }
@@ -61,6 +62,101 @@ main {
 .add-book-btn:hover {
   background-color: rgb(236, 156, 8);
 }
+
+.form-wrapper {
+  position: fixed;
+  /* top: 0; */
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 16px;
+}
+.form-wrapper[hidden] {
+  display: none;
+}
+
+/* Add book form */
+.add-book-form {
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: var(--light-color);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.close-form-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+  background-color: rgb(238, 73, 73);
+  color: var(--light-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 25px;
+  width: 25px;
+  transition: background-color .3s ease-in;
+}
+.book-title {
+  font-style: italic;
+  font-weight: 600;
+}
+.close-form-icon:hover {
+  background-color: rgb(228, 56, 56);
+}
+label {
+  display: block;
+  text-align: left;
+  margin: 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+label:last-of-type {
+  display: inline-block;
+  text-align: left;
+  margin-bottom: 12px;
+}
+input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-size: 18px;
+  border: 1px solid var(--light-gray);
+}
+input:not([type="checkbox"]):focus {
+  outline: none;
+}
+input[type="checkbox"] {
+  vertical-align: middle;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.form-btn {
+  display: flex;
+  justify-content: space-evenly;
+}
+.btn {
+  padding: 6px 12px;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--orange-color);
+  font-size: 18px;
+  font-weight: 600;
+}
+.cancel-btn {
+  background-color: #000;
+  color: #f1f1f1;
+}
 .books-container {
   display: flex;
   flex-flow: row wrap;
@@ -69,6 +165,7 @@ main {
   margin: 4px 20px;
 }
 .book-card {
+  cursor: pointer;
   font-size: 18px;
   text-align: left;
   padding: 8px;
@@ -88,6 +185,13 @@ main {
 .change-status-btn {
   background-color: var(--primary-blue);
 }
+.change-status-btn:hover {
+  background-color: rgb(9, 9, 160);
+}
+
 .remove-book-btn {
   background-color: var(--red-color);
+}
+.remove-book-btn:hover {
+  background-color: rgb(192, 12, 12);
 }
